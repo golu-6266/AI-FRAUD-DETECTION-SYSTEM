@@ -1,0 +1,32 @@
+<form id="txForm">
+  Amount: <input id="amount"><br>
+  Old Balance: <input id="old"><br>
+  New Balance: <input id="new"><br>
+  Type: <input id="tx"><br>
+  <button type="submit">Check</button>
+</form>
+
+<h3 id="result"></h3>
+
+<script>
+document.getElementById("txForm").onsubmit = async (e) => {
+  e.preventDefault();
+
+  let res = await fetch("/api/predict", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      amount: amount.value,
+      old_balance: old.value,
+      new_balance: new.value,
+      tx_type: tx.value,
+      bank: "SBI",
+      location: "Delhi"
+    })
+  });
+
+  let data = await res.json();
+  document.getElementById("result").innerText =
+    data.status + " | Risk: " + data.risk;
+}
+</script>

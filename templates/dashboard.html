@@ -1,0 +1,14 @@
+@app.route("/dashboard")
+def dashboard():
+    data = Transaction.query.all()
+    return render_template("dashboard.html", data=data)
+{% for t in data %}
+<tr>
+<td>{{t.txn_id}}</td>
+<td>{{t.amount}}</td>
+<td>{{t.bank}}</td>
+<td>{{t.location}}</td>
+<td>{{t.risk}}</td>
+<td>{{t.status}}</td>
+</tr>
+{% endfor %}
